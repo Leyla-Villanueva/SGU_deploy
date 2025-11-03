@@ -8,7 +8,7 @@ pipeline {
 
     stages {
 
-        stage('🧹 Parando y limpiando servicios anteriores') {
+        stage('Parando y limpiando servicios anteriores') {
             steps {
                 sh '''
                     echo "Deteniendo servicios anteriores..."
