@@ -51,7 +51,7 @@ services:
     depends_on:
       - backend
     restart: unless-stopped
-
+    
 volumes:
   sgu-volume:
     external: true
