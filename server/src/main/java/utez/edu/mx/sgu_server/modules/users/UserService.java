@@ -87,13 +87,26 @@ public class UserService {
         );
     }
 
-    @Transactional
-    public ResponseEntity<ApiResponse> findAll() {
+   @Transactional(readOnly = true)
+public ResponseEntity<ApiResponse> findAll() {
+    try {
+        var users = repository.findAll();
         return new ResponseEntity<>(
-                new ApiResponse(repository.findAll(), HttpStatus.OK),
+                new ApiResponse(users, HttpStatus.OK),
                 HttpStatus.OK
         );
+    } catch (Exception e) {
+        // Puedes registrar el error en logs
+        System.err.println("Error al obtener la lista de usuarios: " + e.getMessage());
+        e.printStackTrace();
+
+        // Retornar una respuesta con el error
+        return new ResponseEntity<>(
+                new ApiResponse("Error al obtener la lista de usuarios", HttpStatus.INTERNAL_SERVER_ERROR),
+                HttpStatus.INTERNAL_SERVER_ERROR
+        );
     }
+}
 
     @Transactional
     public ResponseEntity<ApiResponse> findById(Long id) {
