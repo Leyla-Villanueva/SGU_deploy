@@ -5,7 +5,7 @@ function App() {
     <>
       <nav className="navbar navbar-expand-lg bg-body-tertiary">
         <div className="container-fluid">
-          <a href="#" className="navbar-brand">Gestión de Usuarios</a>
+          <a href="#" className="navbar-brand">CRUD de Usuarios</a>
         </div>
       </nav>
 
